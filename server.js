@@ -3,13 +3,13 @@ const express = require("express");
 const mongoose = require("mongoose");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT||5000;
 
 // 2. JSON Middleware
 app.use(express.json());
 
 // 3. Connect to MongoDB
-mongoose.connect("mongodb://localhost:27017/task_management")
+mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log("MongoDB connected successfully!");
 
